@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Defect Rates by Transportation Mode</title>
+
+    <!-- Chart.js and Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: #f9f9f9;
+        text-align: center;
+        padding: 40px;
+      }
+
+      canvas {
+        max-width: 500px;
+        margin: 0 auto;
+      }
+
+      .back-btn {
+        margin-top: 30px;
+        display: inline-block;
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+      }
+
+      h1 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📦 Defect Rates by Transportation Mode</h1>
+    <canvas id="defectChart" width="500" height="500"></canvas>
+
+    <div>
+      <a href="/" class="back-btn">⬅️ Back to Dashboard</a>
+    </div>
+
+    <script>
+      const labels = <%- JSON.stringify(labels) %>;
+      const values = <%- JSON.stringify(values) %>;
+      const total = values.reduce((a, b) => a + b, 0);
+
+      const ctx = document.getElementById("defectChart").getContext("2d");
+
+      new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "Avg Defect Rate",
+            data: values,
+            backgroundColor: [
+              "#4BC0C0", "#FFCE56", "#FF9F40", "#9966FF"
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: {
+                color: "#2c3e50",
+                font: {
+                  size: 14
+                }
+              }
+            },
+            datalabels: {
+              color: '#333',
+              font: {
+                weight: 'bold',
+                size: 14
+              },
+              formatter: (value) => {
+                const percentage = (value / total * 100).toFixed(1);
+                return `${percentage}%`;
+              }
+            },
+            title: {
+              display: true,
+              text: 'Defect Rates by Transportation Mode',
+              font: {
+                size: 18
+              },
+              color: '#2c3e50'
+            }
+          }
+        },
+        plugins: [ChartDataLabels]
+      });
+    </script>
+  </body>
+</html>

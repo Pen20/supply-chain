@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Demographics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 40px;
+      }
+
+      canvas {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .back-btn {
+        margin-top: 30px;
+        display: inline-block;
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>👥 Products Sold by Customer Demographic</h1>
+    <canvas id="customerChart" width="800" height="400"></canvas>
+
+    <div>
+      <a href="/" class="back-btn">⬅️ Back to Dashboard</a>
+    </div>
+
+    <script>
+      const labels = <%- JSON.stringify(labels) %>;
+      const values = <%- JSON.stringify(values) %>;
+
+      const ctx = document.getElementById("customerChart").getContext("2d");
+
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "Products Sold",
+            data: values,
+            backgroundColor: "rgba(153, 102, 255, 0.6)",
+            borderColor: "rgba(153, 102, 255, 1)",
+            borderWidth: 1
+          }]
+        },
+        options: {
+          plugins: {
+            title: {
+              display: true,
+              text: "Customer Demographics Breakdown"
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: "Units Sold"
+              }
+            },
+            x: {
+              title: {
+                display: true,
+                text: "Customer Group"
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

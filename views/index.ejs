@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supply Chain Dashboard</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 40px;
+        background-color: #f4f4f4;
+      }
+
+      h1 {
+        margin-bottom: 30px;
+      }
+
+      .dashboard-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+      }
+
+      .card {
+        background-color: white;
+        padding: 20px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        text-decoration: none;
+        color: #333;
+        font-size: 1.1rem;
+        transition: transform 0.2s;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .back-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #6c757d;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 20px;
+        transition: background-color 0.2s ease;
+      }
+
+      .back-btn:hover {
+        background-color: #5a6268;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📊 Supply Chain Dashboard</h1>
+
+    <div class="dashboard-links">
+      <a href="/api/inventory" class="card">🧺 Inventory</a>
+      <a href="/api/sales" class="card">💰 Sales</a>
+      <a href="/api/shipping" class="card">🚚 Shipping</a>
+      <a href="/api/suppliers" class="card">🏭 Suppliers</a>
+      <a href="/api/performance" class="card">⚙️ Performance</a>
+      <a href="/api/defects" class="card">📦 Defect Rates</a>
+      <a href="/api/customers" class="card">👥 Customers</a>
+      <a href="/api/product-type" class="card">📈 Product Type by Price</a>
+      <a href="/predict" class="card">🔮 Predict Revenue</a>
+    </div>
+
+    <!-- 🔙 Back to Overview Button -->
+    <a href="/overview" class="back-btn">⬅️ Back to Project Overview</a>
+  </body>
+</html>

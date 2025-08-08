@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suppliers Overview</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 40px;
+      }
+
+      canvas {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .back-btn,
+      select {
+        margin-top: 30px;
+        display: inline-block;
+      }
+
+      .back-btn {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        margin-left: 10px;
+      }
+
+      select {
+        font-size: 16px;
+        padding: 8px 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🏭 Supplier Metrics</h1>
+
+    <label for="dataSelect">Select Metric:</label>
+    <select id="dataSelect">
+      <option value="volume">Production Volume</option>
+      <option value="cost">Manufacturing Cost</option>
+    </select>
+
+    <canvas id="supplierChart" width="800" height="400"></canvas>
+
+    <div>
+      <a href="/" class="back-btn">⬅️ Back to Dashboard</a>
+    </div>
+
+    <script>
+      const labels = <%- JSON.stringify(labels) %>;
+      const volumes = <%- JSON.stringify(volumes) %>;
+      const costs = <%- JSON.stringify(costs) %>;
+
+      const ctx = document.getElementById("supplierChart").getContext("2d");
+
+      const chartConfig = {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "Production Volume",
+            data: volumes,
+            backgroundColor: "rgba(54, 162, 235, 0.6)",
+            borderColor: "rgba(54, 162, 235, 1)",
+            borderWidth: 1
+          }]
+        },
+        options: {
+          plugins: {
+            title: {
+              display: true,
+              text: "Production Volume by Supplier"
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: "Volume"
+              }
+            },
+            x: {
+              title: {
+                display: true,
+                text: "Supplier"
+              }
+            }
+          }
+        }
+      };
+
+      const supplierChart = new Chart(ctx, chartConfig);
+
+      document.getElementById("dataSelect").addEventListener("change", function () {
+        const selected = this.value;
+
+        if (selected === "volume") {
+          supplierChart.data.datasets[0].data = volumes;
+          supplierChart.data.datasets[0].label = "Production Volume";
+          supplierChart.options.plugins.title.text = "Production Volume by Supplier";
+          supplierChart.options.scales.y.title.text = "Volume";
+        } else {
+          supplierChart.data.datasets[0].data = costs;
+          supplierChart.data.datasets[0].label = "Manufacturing Cost ($)";
+          supplierChart.options.plugins.title.text = "Manufacturing Cost by Supplier";
+          supplierChart.options.scales.y.title.text = "Cost ($)";
+        }
+
+        supplierChart.update();
+      });
+    </script>
+  </body>
+</html>

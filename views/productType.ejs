@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Product Type by Price</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-trendline/dist/chartjs-plugin-trendline.min.js"></script>
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        padding: 40px;
+      }
+
+      .legend {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        font-size: 16px;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .legend-color {
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+        display: inline-block;
+      }
+
+      canvas {
+        max-width: 900px;
+        margin: auto;
+      }
+
+      .back-btn {
+        margin-top: 30px;
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📈 Product Type by Price vs Revenue</h1>
+    <canvas id="scatterChart" width="800" height="500"></canvas>
+
+    <!-- Color Legend -->
+    <div class="legend">
+      <div class="legend-item">
+        <span
+          class="legend-color"
+          style="background-color: rgba(54, 162, 235, 0.8)"
+        ></span>
+        Haircare
+      </div>
+      <div class="legend-item">
+        <span
+          class="legend-color"
+          style="background-color: rgba(255, 99, 132, 0.8)"
+        ></span>
+        Skincare
+      </div>
+      <div class="legend-item">
+        <span
+          class="legend-color"
+          style="background-color: rgba(75, 192, 192, 0.8)"
+        ></span>
+        Cosmetics
+      </div>
+    </div>
+
+    <a href="/" class="back-btn">⬅️ Back to Dashboard</a>
+
+    <script>
+      const raw = <%- JSON.stringify(groupedData) %>;
+
+      const colors = {
+        haircare: "rgba(54, 162, 235, 0.8)",
+        skincare: "rgba(255, 99, 132, 0.8)",
+        cosmetics: "rgba(75, 192, 192, 0.8)",
+      };
+
+      const datasets = Object.keys(raw).map((type) => ({
+        label: type,
+        data: raw[type],
+        backgroundColor: colors[type] || "gray",
+        borderColor: colors[type] || "gray", // ✨ ensures trendline matches
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        parsing: false,
+        trendlineLinear: {
+          style: colors[type],
+          lineStyle: "solid",
+          width: 2
+        }
+      }));
+
+      new Chart(document.getElementById("scatterChart"), {
+        type: "scatter",
+        data: { datasets },
+        options: {
+          plugins: {
+            title: {
+              display: true,
+              text: "Price vs Revenue by Product Type"
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  const p = context.raw;
+                  return `${context.dataset.label}: Price $${p.x}, Revenue $${p.y}, Sold: ${p.sold}`;
+                }
+              }
+            },
+            legend: {
+              display: false // custom legend is used
+            }
+          },
+          scales: {
+            x: {
+              title: {
+                display: true,
+                text: "Price ($)"
+              }
+            },
+            y: {
+              title: {
+                display: true,
+                text: "Revenue Generated ($)"
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
